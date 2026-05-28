@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./server
+    container_name: jobportal-backend
+    ports:
+      - "5000:5000"
+    env_file:
+      - ./server/.env
+    restart: always
+
+  frontend:
+    build: ./client
+    container_name: jobportal-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: always
